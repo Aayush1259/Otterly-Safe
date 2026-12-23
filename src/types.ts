@@ -1,6 +1,6 @@
 /**
  * Otterly Safe data model.
- * Only Sound's own account data is represented here: payment amount, timing,
+ * Only the credit union's own account data is represented here: payment amount, timing,
  * channel, payment type, status, new-recipient flag, recent profile changes,
  * password resets, held-payment status, balances, history comparisons and
  * trusted-contact enrollment. Nothing else is modelled on purpose.
@@ -21,7 +21,7 @@ export type EventType =
   | 'payee_added'
   | 'payment'
   | 'deposit';
-export type EventStatus = 'pending' | 'held' | 'sent';
+export type EventStatus = 'pending' | 'held' | 'sent' | 'cancelled';
 export type Channel = 'mobile' | 'online' | 'branch' | 'phone' | 'direct_deposit';
 
 export interface TrustedContact {
@@ -82,6 +82,7 @@ export interface BankEvent {
   hold_count: number;
   balance_before?: number | null;
   retry_of?: string | null;
+  hold_lane?: Lane | null; // why it was held, so a risky hold can be watched
   detail?: string | null;
 }
 
@@ -109,6 +110,7 @@ export type Lane = 'takeover' | 'scam' | 'lookalike' | 'normal';
 export interface Reason {
   id: RuleId | 'OWN';
   plainText: string;
+  plainTextEs?: string;
 }
 
 export interface RuleResult {
@@ -118,51 +120,4 @@ export interface RuleResult {
   fired: RuleId[];
   paused: boolean;
   ownRuleId?: string;
-}
-
-export type Decision = 'pending' | 'release' | 'keep_holding' | 'escalate' | 'verified_not_member' | 'recovery_open';
-export type CaseKind = 'pause' | 'verification' | 'recovery';
-
-export interface AuditEntry {
-  at: string;
-  who: string;
-  action: string;
-  why: string;
-}
-
-export interface CaseAnswer {
-  question: string;
-  answer: string;
-}
-
-export interface Case {
-  case_id: string;
-  member_id: string;
-  event_id: string;
-  lane: Lane;
-  kind: CaseKind;
-  reasons: Reason[];
-  answers: CaseAnswer[];
-  decision: Decision;
-  audit: AuditEntry[];
-  created_at: string;
-  source: 'seed' | 'demo';
-  scenario?: string;
-  flags?: string[];
-}
-
-export interface MemberKeyRow {
-  member_id: string;
-  expected: 'scam' | 'takeover' | 'legit';
-  note?: string;
-}
-
-export interface Dataset {
-  source: 'seed' | 'kit';
-  generated_for: string;
-  members: Member[];
-  events: BankEvent[];
-  cards: Card[];
-  cases: Case[];
-  member_key: MemberKeyRow[];
 }

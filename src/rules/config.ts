@@ -18,9 +18,15 @@ export interface RulesConfig {
   r6NewSourceDays: number;
   /**
    * Review floor: everyday payments under this amount skip R1–R4,
-   * so a $40 first payment to a friend never pauses. R5–R7 still apply.
+   * so a $40 first payment to a friend never pauses. R5 and R7 still apply.
    */
   reviewFloor: number;
+  /** A payee stays "new" for this many days after the first payment, so a $1 test payment proves nothing. */
+  newPayeeDays: number;
+  /** Payments to new payees within this many hours are added together, so splitting doesn't help. */
+  totalWindowHours: number;
+  /** After a scam or takeover hold, payments to any new payee are watched for this many hours. */
+  watchHours: number;
 }
 
 export const DEFAULT_CONFIG: Readonly<RulesConfig> = Object.freeze({
@@ -31,6 +37,9 @@ export const DEFAULT_CONFIG: Readonly<RulesConfig> = Object.freeze({
   r6LargeDeposit: 2000,
   r6NewSourceDays: 60,
   reviewFloor: 250,
+  newPayeeDays: 7,
+  totalWindowHours: 24,
+  watchHours: 72,
 });
 
 export const RULE_LABELS: Record<string, string> = {
