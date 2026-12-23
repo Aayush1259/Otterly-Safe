@@ -1,6 +1,6 @@
 # Otterly Safe
 
-A student prototype that checks a payment for signs of a scam **before the money moves**. Built at HuskyHacks 2026 and improved afterwards.
+A student prototype that checks a payment for signs of a scam **before the money moves**. I took part in HuskyHacks 2026 with a team. I built this prototype and improved it afterwards.
 
 **Try it:** https://otterly-safe.vercel.app
 
