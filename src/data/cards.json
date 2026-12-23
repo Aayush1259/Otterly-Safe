@@ -5,8 +5,8 @@
     "format": "text",
     "sender": { "en": "Text from (253) 555-0188", "es": "Mensaje de (253) 555-0188" },
     "content": {
-      "en": "Sound Fraud Dept: Unusual charge of $842.19. Reply NO to stop it. A specialist will call you to secure your account. Act in 15 minutes or your account will be frozen.",
-      "es": "Depto. de Fraude de Sound: Cargo inusual de $842.19. Responda NO para detenerlo. Un especialista le llamará para proteger su cuenta. Actúe en 15 minutos o su cuenta será congelada."
+      "en": "Bank Fraud Dept: Unusual charge of $842.19. Reply NO to stop it. A specialist will call you to secure your account. Act in 15 minutes or your account will be frozen.",
+      "es": "Depto. de Fraude del Banco: Cargo inusual de $842.19. Responda NO para detenerlo. Un especialista le llamará para proteger su cuenta. Actúe en 15 minutos o su cuenta será congelada."
     },
     "is_scam": true,
     "clues": [
@@ -137,7 +137,7 @@
     "card_id": "c-direct-deposit",
     "scam_type": "none",
     "format": "in_app",
-    "sender": { "en": "In the Sound app · Notifications", "es": "En la app de Sound · Notificaciones" },
+    "sender": { "en": "In your bank's app · Notifications", "es": "En la app de su banco · Notificaciones" },
     "content": {
       "en": "Your direct deposit of $1,240.00 posted today. No action needed.",
       "es": "Su depósito directo de $1,240.00 se acreditó hoy. No necesita hacer nada."
@@ -159,7 +159,7 @@
     "card_id": "c-card-shipped",
     "scam_type": "none",
     "format": "in_app",
-    "sender": { "en": "In the Sound app · Messages", "es": "En la app de Sound · Mensajes" },
+    "sender": { "en": "In your bank's app · Messages", "es": "En la app de su banco · Mensajes" },
     "content": {
       "en": "Your new debit card shipped. It arrives in 5 to 7 days. Activate it in the app when it comes.",
       "es": "Su nueva tarjeta de débito fue enviada. Llega en 5 a 7 días. Actívela en la app cuando llegue."
@@ -181,10 +181,10 @@
     "card_id": "c-branch-reminder",
     "scam_type": "none",
     "format": "text",
-    "sender": { "en": "Text from Sound (the number in your app)", "es": "Mensaje de Sound (el número en su app)" },
+    "sender": { "en": "Text from your bank (the number in your app)", "es": "Mensaje de su banco (el número en su app)" },
     "content": {
-      "en": "Reminder: Your appointment at the Tacoma branch is Tue at 2:00 pm. To change it, use the app or call the number on your card.",
-      "es": "Recordatorio: Su cita en la sucursal de Tacoma es el martes a las 2:00 pm. Para cambiarla, use la app o llame al número de su tarjeta."
+      "en": "Reminder: Your appointment at the downtown branch is Tue at 2:00 pm. To change it, use the app or call the number on your card.",
+      "es": "Recordatorio: Su cita en la sucursal del centro es el martes a las 2:00 pm. Para cambiarla, use la app o llame al número de su tarjeta."
     },
     "is_scam": false,
     "clues": [
@@ -197,6 +197,6 @@
         "why": { "en": "It's about something you set up yourself.", "es": "Se trata de algo que usted mismo programó." }
       }
     ],
-    "protect_action": { "en": "Save Sound's real number from your card in your contacts.", "es": "Guarde el número real de Sound de su tarjeta en sus contactos." }
+    "protect_action": { "en": "Save your bank's real number from your card in your contacts.", "es": "Guarde el número real de su banco de su tarjeta en sus contactos." }
   }
 ]

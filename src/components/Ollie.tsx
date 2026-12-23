@@ -304,4 +304,3 @@ export const Ollie: React.FC<OllieProps> = ({
   );
 };
 
-export { OllieBubble } from './OllieBubble';

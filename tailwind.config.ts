@@ -1,9 +1,8 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Kelp UI — "calm, kind, clear".
+ * Kelp UI: "calm, kind, clear".
  * Every text colour here passes WCAG AA (≥ 4.5:1) on its intended background.
- * Placeholder palette: swap in Sound's official brand colours if Sound provides them.
  */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -67,11 +66,6 @@ export default {
       fontFamily: {
         heading: ['Nunito', 'ui-rounded', 'system-ui', 'sans-serif'],
         body: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-      },
-      fontSize: {
-        member: ['18px', '1.5'],
-        staff: ['16px', '1.45'],
       },
       borderRadius: {
         card: '16px',
