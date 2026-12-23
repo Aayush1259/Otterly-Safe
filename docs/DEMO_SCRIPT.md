@@ -1,3 +1,5 @@
+> Written for the HuskyHacks 2026 weekend and kept as history. The app has changed since. See the [README](../README.md).
+
 # 🎙️ Otterly Safe: 5-Minute Live Demo Script (HuskyHack 2026)
 
 **Judges:** Sound Credit Union & UW Tacoma Evaluation Panel  

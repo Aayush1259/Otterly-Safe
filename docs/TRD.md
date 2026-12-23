@@ -1,3 +1,5 @@
+> Written for the HuskyHacks 2026 weekend and kept as history. The app has changed since. See the [README](../README.md).
+
 # Technical Requirements Document (TRD)
 ## Otterly Safe: Frontend Architecture, Deterministic Engine & Security Model
 
