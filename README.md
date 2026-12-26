@@ -80,5 +80,5 @@ src/rules    the seven rules and their tests
 src/state    the demo bank: every payment, hold and approval goes through here
 src/pages    the four pages
 src/data     made-up people, payments and messages
-docs         the plans written during the hackathon
+docs         what it should do, how it works, and the hackathon plans
 ```
