@@ -45,12 +45,27 @@ export function isNewPayee(payment: BankEvent, history: BankEvent[], cfg: RulesC
   );
 }
 
-/** This payment plus everything else sent to new payees in the last day. */
+/**
+ * This payment plus everything sent to the same payee, if they were first paid in the last 30 days.
+ * A payment that was already questioned and then sent is not counted again.
+ */
+function totalToRecentPayee(payment: BankEvent, history: BankEvent[], cfg: RulesConfig): number {
+  const amount = payment.amount ?? 0;
+  const since = t(payment.timestamp) - cfg.recentPayeeDays * 24 * HOUR_MS;
+  const sent = priorEvents(payment, history).filter(
+    (e) => e.type === 'payment' && e.status === 'sent' && e.recipient_id === payment.recipient_id,
+  );
+  if (!sent.some((e) => e.new_recipient && t(e.timestamp) > since)) return amount;
+  return sent.filter((e) => !e.hold_count).reduce((sum, e) => sum + (e.amount ?? 0), amount);
+}
+
+/** This payment plus everything else sent to new payees in the last day, or to this recent payee this month. */
 export function totalToNewPayees(payment: BankEvent, history: BankEvent[], cfg: RulesConfig = DEFAULT_CONFIG): number {
   const amount = payment.amount ?? 0;
-  if (!isNewPayee(payment, history, cfg)) return amount;
+  const recent = totalToRecentPayee(payment, history, cfg);
+  if (!isNewPayee(payment, history, cfg)) return recent;
   const pt = t(payment.timestamp);
-  return priorEvents(payment, history)
+  const today = priorEvents(payment, history)
     .filter(
       (e) =>
         e.type === 'payment' &&
@@ -60,6 +75,7 @@ export function totalToNewPayees(payment: BankEvent, history: BankEvent[], cfg: 
         isNewPayee(e, history, cfg),
     )
     .reduce((sum, e) => sum + (e.amount ?? 0), amount);
+  return Math.max(today, recent);
 }
 
 const PROFILE_LABEL: Record<string, string> = {

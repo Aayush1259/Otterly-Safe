@@ -25,6 +25,11 @@ export interface RulesConfig {
   newPayeeDays: number;
   /** Payments to new payees within this many hours are added together, so splitting doesn't help. */
   totalWindowHours: number;
+  /**
+   * For this many days after the first payment, everything sent to that payee is added up,
+   * so many small payments count as one large one.
+   */
+  recentPayeeDays: number;
   /** After a scam or takeover hold, payments to any new payee are watched for this many hours. */
   watchHours: number;
 }
@@ -39,6 +44,7 @@ export const DEFAULT_CONFIG: Readonly<RulesConfig> = Object.freeze({
   reviewFloor: 250,
   newPayeeDays: 7,
   totalWindowHours: 24,
+  recentPayeeDays: 30,
   watchHours: 72,
 });
 

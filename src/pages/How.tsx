@@ -36,7 +36,7 @@ export function How() {
 
   const rules = [
     ['R1', l('First payment to this person, or first paid less than 7 days ago', 'Primer pago a esta persona, o pagada por primera vez hace menos de 7 días')],
-    ['R2', l('At least 3 times your usual payment', 'Al menos 3 veces su pago habitual')],
+    ['R2', l('At least 3 times your usual payment. Payments to someone new are added together for 30 days', 'Al menos 3 veces su pago habitual. Los pagos a alguien nuevo se suman durante 30 días')],
     ['R3', l('At least half of the balance', 'Al menos la mitad del saldo')],
     ['R4', l('Hard to undo: a wire or instant payment', 'Difícil de revertir: transferencia bancaria o pago instantáneo')],
     ['R5', l('Password, phone or email changed in the last 72 hours', 'Contraseña, teléfono o correo cambiados en las últimas 72 horas')],
