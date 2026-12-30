@@ -42,6 +42,16 @@ Seven fixed rules in [`src/rules/engine.ts`](src/rules/engine.ts). There is no A
 | R6 | A large new deposit, then money to someone new |
 | R7 | Trying again after a hold |
 
+## Words used here
+
+| Word | What it means |
+| --- | --- |
+| Payee | The person or business being paid |
+| Wire | A bank transfer that is very hard to get back once sent |
+| Instant payment | A payment that arrives in seconds, such as Zelle |
+| Hold | The payment waits, and no money leaves yet |
+| Prototype | A working model of an idea, not a finished product |
+
 ## Ways around the first version
 
 After the hackathon I tried to beat my own rules. These worked, and each one now has a test in [`holes.test.ts`](src/rules/holes.test.ts):
