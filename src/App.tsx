@@ -75,8 +75,8 @@ function Shell() {
       </main>
       <footer className="border-t border-otter-200 bg-white">
         <p className="mx-auto max-w-7xl px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-6">
-          {l('A student prototype from HuskyHacks 2026. Every person, payment and message is made up. It is not connected to any bank and moves no money. If you think you are being scammed, call your real bank now.',
-             'Prototipo estudiantil de HuskyHacks 2026. Todas las personas, pagos y mensajes son inventados. No está conectado a ningún banco ni mueve dinero. Si cree que le están estafando, llame ahora a su banco real.')}
+          {l('A student prototype from HuskyHack 2026. Every person, payment and message is made up. It is not connected to any bank and moves no money. If you think you are being scammed, call your real bank now.',
+             'Prototipo estudiantil de HuskyHack 2026. Todas las personas, pagos y mensajes son inventados. No está conectado a ningún banco ni mueve dinero. Si cree que le están estafando, llame ahora a su banco real.')}
         </p>
       </footer>
     </div>
